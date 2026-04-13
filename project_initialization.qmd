@@ -6,21 +6,48 @@ editor: visual
 
 # create dir structure multiple targets pipeline
 
-my_project/
-├── R/
-├── pipelines/
-├── data/
-│   ├── external/
-│   └── derived/
-├── workbooks/
-├── reports/
-│   └── styles/
-├── outputs/
-│   ├── figures/
-│   ├── tables/
-│   └── exports/
-├── tests/
-│   └── testthat/
+parent_dir/
+├── raw_data/
+│   
+│   
+│   
+/   
+│
+└── my_project/
+    ├── my_project.Rproj
+    ├── README.md
+    ├── .gitignore
+    ├── renv.lock
+    ├── _targets.yaml
+    │
+    ├── R/
+    │   ├── functions_data.R
+    │   ├── functions_modeling.R
+    │   ├── functions_plots.R
+    │   └── utils.R
+    │
+    ├── pipelines/
+    │   ├── main_targets.R
+    │   ├── reports_targets.R
+    │   └── ad_hoc_targets.R
+    │
+    ├── data/
+    │   ├── external/      # 
+    │   └── derived/       # intentional exported data products
+    │
+    ├── workbooks/
+    │   ├── exploration.qmd
+    │   ├── sandbox.Rmd
+    │   └── prototype_analysis.R
+    │
+    ├── outputs/
+    │   ├── figures/
+    │   ├── tables/
+    │   └── exports/
+    │
+    ├── tests/
+    │   ├── testthat.R
+    │   └── testthat/
 
 
 ```{r}
