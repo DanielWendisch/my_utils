@@ -1,0 +1,58 @@
+---
+title: "project_initialization"
+format: html
+editor: visual
+---
+
+# create dir structure multiple targets pipeline
+
+my_project/
+├── R/
+├── pipelines/
+├── data/
+│   ├── external/
+│   └── derived/
+├── workbooks/
+├── reports/
+│   └── styles/
+├── outputs/
+│   ├── figures/
+│   ├── tables/
+│   └── exports/
+├── tests/
+│   └── testthat/
+
+
+```{r}
+library(here)
+
+project_name <- "my_project"
+
+# ---- Helper using here ----
+p <- function(...) here::here(...)
+
+# ---- Create directories ----
+dirs <- c(
+  "R",
+  "pipelines",
+  file.path("data", "external"),
+  file.path("data", "derived"),
+  "workbooks",
+  file.path("reports", "styles"),
+  file.path("outputs", "figures"),
+  file.path("outputs", "tables"),
+  file.path("outputs", "exports"),
+  "tests",
+  file.path("tests", "testthat")
+)
+
+for (d in dirs) {
+  dir.create(p(d), recursive = TRUE, showWarnings = FALSE)
+}
+
+message("Directories created at: ", normalizePath(here::here()))
+```
+
+-----
+
+
